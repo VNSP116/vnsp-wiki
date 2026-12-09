@@ -73,6 +73,12 @@ nav button .pi{display:block;width:22px;height:22px;margin:0 auto 5px;image-rend
 nav button[aria-selected=true]{background:var(--gold);color:#241800}
 nav button:focus-visible,.btn:focus-visible,.cmd:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .tab{display:none}.tab.show{display:block}
+.qnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;gap:8px;overflow-x:auto;padding:8px 0;margin:0 0 4px;background:var(--bg);border-bottom:2px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qnav::-webkit-scrollbar{display:none}
+.qnav button{flex:none;white-space:nowrap;background:var(--card);color:var(--gold2);border:2px solid var(--line);border-radius:6px;padding:4px 11px;font-size:14px;font-weight:500}
+.qnav button:active,.qnav button.on{background:var(--gold);color:#241800;border-color:#000}
+.qnav button:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+#guide h3{scroll-margin-top:64px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);color:#241800;font-weight:600;border-radius:6px;padding:8px 14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 .tab>h2,.tab>h3,.tab>p,.hero>p,#feed>p,#admin>h3{background:rgba(11,8,4,.86);border:1px solid var(--line);border-radius:6px;padding:8px 12px;width:fit-content;max-width:100%}
@@ -132,6 +138,7 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
 <section class="tab" id="guide">
   <h2>Гайд</h2>
   <p class="muted">Нажми на команду, чтобы скопировать её.</p>
+  <div class="qnav" id="qnav" role="navigation" aria-label="Быстрый переход по гайду"></div>
   <h3>Об игре</h3>
   <ul class="list">
     <li>Нормальная сложность: на этой сложности всем будет комфортно играть на сервере.</li>
@@ -140,7 +147,7 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <h3>Профиль и рейтинг</h3>
   <p>Система профилей и рейтинга по всей статистике игрока и достижениям на сервере. Она может показать насколько игрок много сделал для этого сервера.</p>
   <div class="cmd" tabindex="0" data-copy="/profile "><code>/profile (player)</code><small>Открыть свой профиль или профиль другого игрока</small></div>
-  <div class="cmd" tabindex="0" data-copy="/top"><code>/top</code><small>Топ игроков по уровню</small></div>
+  <div class="cmd" tabindex="0" data-copy="/top"><code>/top</code><small>Топ по онлайну, уровню, аукциону.</small></div>
   <div class="cmd" tabindex="0" data-copy="/pdesk "><code>/pdesk (clear)</code><small>Изменить описание профиля или очистить его</small></div>
   <h3>Поселения</h3>
   <p>Каждый игрок может состоять только в одном поселении: создать своё или вступить в чужое по приглашению.</p>
@@ -151,7 +158,7 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <div class="cmd" tabindex="0" data-copy="/sel accept"><code>/sel accept</code><small>Принять приглашение. Оно действует 60 секунд</small></div>
   <div class="cmd" tabindex="0" data-copy="/sel deny"><code>/sel deny</code><small>Отклонить приглашение</small></div>
   <div class="cmd" tabindex="0" data-copy="/sel leave"><code>/sel leave</code><small>Выйти из поселения. Глава выйти не может, только удалить поселение</small></div>
-  <h3>Только для главы поселения</h3>
+  <h3 data-nav="Для главы поселения">Только для главы поселения</h3>
   <div class="cmd" tabindex="0" data-copy="/sel delete"><code>/sel delete</code><small>Предупредить об удалении и попросить подтверждение</small></div>
   <div class="cmd" tabindex="0" data-copy="/sel delete confirm"><code>/sel delete confirm</code><small>Удалить своё поселение. После этого можно создать новое</small></div>
   <div class="cmd" tabindex="0" data-copy="/sel invite "><code>/sel invite (player) (должность)</code><small>Пригласить игрока, который сейчас в сети. В поселении максимум 36 игроков. Должность необязательна</small></div>
@@ -164,6 +171,17 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <div class="cmd" tabindex="0" data-copy="/sel desc clear"><code>/sel desc clear</code><small>Убрать описание</small></div>
   <div class="cmd" tabindex="0" data-copy="/sel coords set"><code>/sel coords set</code><small>Записать координаты и мир, где ты стоишь. Необязательно</small></div>
   <div class="cmd" tabindex="0" data-copy="/sel coords clear"><code>/sel coords clear</code><small>Убрать координаты</small></div>
+  <h3>Аукцион</h3>
+  <p>Место, где ты можешь продать любой предмет игрокам за алмазы.</p>
+  <div class="cmd" tabindex="0" data-copy="/ah"><code>/ah</code><small>Открыть аукцион. Клик по лоту открывает окно подтверждения покупки</small></div>
+  <div class="cmd" tabindex="0" data-copy="/ah sell "><code>/ah sell (цена)</code><small>Выставить предмет из основной руки, весь стак, за указанное число алмазов (от 1 до 100 000). Пример: /ah sell 15</small></div>
+  <div class="cmd" tabindex="0" data-copy="/ah withdraw"><code>/ah withdraw</code><small>Вывести алмазы с баланса /ah в инвентарь. Если не помещаются, остаток остаётся на балансе</small></div>
+  <h3>Телепортация</h3>
+  <p>Команды, которые облегчат жизнь в передвижении.</p>
+  <div class="cmd" tabindex="0" data-copy="/tpa "><code>/tpa (player)</code><small>Отправить запрос на телепорт к игроку</small></div>
+  <div class="cmd" tabindex="0" data-copy="/sethome"><code>/sethome</code><small>Установить точку дома</small></div>
+  <div class="cmd" tabindex="0" data-copy="/home"><code>/home</code><small>Телепортироваться к точке дома</small></div>
+  <div class="cmd" tabindex="0" data-copy="/rtp"><code>/rtp</code><small>Телепортироваться в случайное место в радиусе 5000 блоков</small></div>
   <h3>Кастомизация игрока</h3>
   <p>Пару команд, которые могут добавить немного кастомизации: поменять возле ника префикс на абсолютно любой, скин можно сменить на тот, который использует лицензионный игрок. (на сайте ниже можно найти нужный скин и ник для команды).</p>
   <div class="cmd" tabindex="0" data-copy="/skin set "><code>/skin set (player)</code><small>Поставить скин любого игрока</small></div>
@@ -180,11 +198,8 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <h2>Плагины</h2>
   <h3>Созданные для сервера</h3>
   <div class="chips">
-    <span class="chip own">PlayerPrefix</span><span class="chip own">ProfileLevels</span><span class="chip own">ServerLogoTab</span><span class="chip own">Settlements</span>
+    <span class="chip own">DiamondAuction</span><span class="chip own">PlayerPrefix</span><span class="chip own">ProfileLevels</span><span class="chip own">ServerLogoTab</span><span class="chip own">Settlements</span><span class="chip own">SimpleTeleport</span>
   </div>
-  <h3>Сезонный</h3>
-  <div class="chips"><span class="chip season">WinterSeason</span></div>
-  <p class="muted" style="margin-top:8px">Действует с 01.12.26 по 31.01.27. Дата окончания может измениться.</p>
   <h3>Общедоступные</h3>
   <div class="chips">
     <span class="chip">AuthMe</span><span class="chip">Chunky</span><span class="chip">CoreProtect</span><span class="chip">GSit</span><span class="chip">SkinsRestorer</span><span class="chip">ViaVersion</span><span class="chip">ViaBackWards</span><span class="chip">VoiceChat</span><span class="chip">Maintenance</span><span class="chip">Spark</span><span class="chip">FreedomChat</span><span class="chip">SquareMap</span>
@@ -240,6 +255,33 @@ document.addEventListener('click', e => {
   if (navigator.clipboard) navigator.clipboard.writeText(el.dataset.copy).then(done, done); else done();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.cmd')) e.target.click(); });
+
+// ---- Гайд: быстрый переход к разделам
+(() => {
+  const nav = $('#qnav'); if (!nav) return;
+  const heads = [...document.querySelectorAll('#guide > h3')];
+  heads.forEach((h, i) => {
+    h.id = 'g' + i;
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = h.dataset.nav || h.textContent;
+    b.addEventListener('click', () => {
+      const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      h.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    });
+    nav.appendChild(b);
+  });
+  const btns = [...nav.children];
+  const mark = () => {
+    if (!$('#guide').classList.contains('show')) return;
+    let cur = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top <= 90) cur = i; });
+    btns.forEach((b, i) => b.classList.toggle('on', i === cur));
+    const on = btns[cur];
+    if (on) { const l = on.offsetLeft - nav.clientWidth / 2 + on.offsetWidth / 2; nav.scrollTo({ left: l, behavior: 'auto' }); }
+  };
+  addEventListener('scroll', mark, { passive: true });
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => setTimeout(mark, 0)));
+})();
 
 // ---- Telegram: открыть карту через встроенный opener
 document.querySelectorAll('#mapbtn, .soc, .extbtn').forEach(a => a.addEventListener('click', e => {
