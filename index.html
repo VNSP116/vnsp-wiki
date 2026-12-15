@@ -176,6 +176,9 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <div class="cmd" tabindex="0" data-copy="/ah"><code>/ah</code><small>Открыть аукцион. Клик по лоту открывает окно подтверждения покупки</small></div>
   <div class="cmd" tabindex="0" data-copy="/ah sell "><code>/ah sell (цена)</code><small>Выставить предмет из основной руки, весь стак, за указанное число алмазов (от 1 до 100 000). Пример: /ah sell 15</small></div>
   <div class="cmd" tabindex="0" data-copy="/ah withdraw"><code>/ah withdraw</code><small>Вывести алмазы с баланса /ah в инвентарь. Если не помещаются, остаток остаётся на балансе</small></div>
+  <h3>Трейды</h3>
+  <p>Позволяет обмениваться чем угодно между игроками быстро и безопасно.</p>
+  <div class="cmd" tabindex="0" data-copy="/trade "><code>/trade (player)</code><small>Отправить предложение на обмен</small></div>
   <h3>Телепортация</h3>
   <p>Команды, которые облегчат жизнь в передвижении.</p>
   <div class="cmd" tabindex="0" data-copy="/tpa "><code>/tpa (player)</code><small>Отправить запрос на телепорт к игроку</small></div>
@@ -194,6 +197,12 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <div class="cmd" tabindex="0" data-copy="/friend locator "><code>/friend locator [on|off]</code><small>Включить или выключить вашу метку для всех друзей. Без аргумента переключает. on, вкл и true включают, любое другое значение выключает</small></div>
   <div class="cmd" tabindex="0" data-copy="/friend hide "><code>/friend hide (ник)</code><small>Скрыть вашу метку от одного друга</small></div>
   <div class="cmd" tabindex="0" data-copy="/friend show "><code>/friend show (ник)</code><small>Снова показать ему метку</small></div>
+  <h3>Кастомные диски</h3>
+  <p>Музыкальные пластинки с любой музыкой с YouTube или SoundCloud. Чтобы слышать музыку, нужен мод Simple Voice Chat.</p>
+  <p class="muted">Возьми любую музыкальную пластинку в основную руку, выполни команду, а затем вставь диск в проигрыватель. Ссылку и название пиши в двойных кавычках.</p>
+  <div class="cmd" tabindex="0" data-copy="/cd create remote "><code>/cd create remote "(ссылка)" "(название)"</code><small>Создать диск с музыкой с YouTube или SoundCloud. Трансляции, треки без известной длины и ссылки с DRM-защитой не подойдут</small></div>
+  <div class="cmd" tabindex="0" data-copy="/cd distance "><code>/cd distance (радиус)</code><small>Задать радиус слышимости проигрывателя, затем кликнуть по нему</small></div>
+  <div class="cmd" tabindex="0" data-copy="/cd help"><code>/cd help</code><small>Показать список команд плагина</small></div>
   <h3>Кастомизация игрока</h3>
   <p>Пару команд, которые могут добавить немного кастомизации: поменять возле ника префикс на абсолютно любой, скин можно сменить на тот, который использует лицензионный игрок. (на сайте ниже можно найти нужный скин и ник для команды).</p>
   <div class="cmd" tabindex="0" data-copy="/skin set "><code>/skin set (player)</code><small>Поставить скин любого игрока</small></div>
@@ -210,11 +219,11 @@ body::before{content:"";position:fixed;top:-160px;left:-160px;right:0;bottom:0;z
   <h2>Плагины</h2>
   <h3>Созданные для сервера</h3>
   <div class="chips">
-    <span class="chip own">DiamondAuction</span><span class="chip own">PlayerPrefix</span><span class="chip own">ProfileLevels</span><span class="chip own">ServerLogoTab</span><span class="chip own">Settlements</span><span class="chip own">SimpleTeleport</span>
+    <span class="chip own">AuctionTrade</span><span class="chip own">PlayerPrefix</span><span class="chip own">ProfileLevels</span><span class="chip own">ServerLogoTab</span><span class="chip own">Settlements</span><span class="chip own">SimpleTeleport</span>
   </div>
   <h3>Общедоступные</h3>
   <div class="chips">
-    <span class="chip">AuthMe</span><span class="chip">Chunky</span><span class="chip">CoreProtect</span><span class="chip">GSit</span><span class="chip">SkinsRestorer</span><span class="chip">ViaVersion</span><span class="chip">ViaBackWards</span><span class="chip">VoiceChat</span><span class="chip">Maintenance</span><span class="chip">Spark</span><span class="chip">FreedomChat</span><span class="chip">SquareMap</span>
+    <span class="chip">AuthMe</span><span class="chip">Chunky</span><span class="chip">CoreProtect</span><span class="chip">GSit</span><span class="chip">SkinsRestorer</span><span class="chip">ViaVersion</span><span class="chip">ViaBackWards</span><span class="chip">VoiceChat</span><span class="chip">Maintenance</span><span class="chip">Spark</span><span class="chip">FreedomChat</span><span class="chip">SquareMap</span><span class="chip">CustomDiscs SVC</span><span class="chip">InvisibleFrame</span>
   </div>
 </section>
 
